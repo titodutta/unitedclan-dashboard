@@ -388,6 +388,150 @@
     .clan-banner img { display: block; width: 100%; height: auto; }
     .clan-banner-caption { padding: 7px 10px; background: var(--panel-2); color: var(--text-dim); font-size: 11.5px; text-align: center; }
 
+    /* Wikipedia-style Article Home Layout */
+    .wiki-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .wiki-layout { grid-template-columns: minmax(0, 1fr) 295px; }
+    }
+    .wiki-article h1.wiki-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .wiki-hatnote {
+      font-size: 12px;
+      color: var(--text-faint);
+      font-style: italic;
+      margin: 0 0 14px;
+    }
+    .wiki-article h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      margin: 22px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wiki-article p { font-size: 14.5px; line-height: 1.7; color: var(--text); margin: 0 0 12px; }
+    .wiki-article p strong { color: var(--text); font-weight: 700; }
+    .wiki-article a.wiki-link {
+      color: var(--accent-2);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .wiki-article a.wiki-link:hover { text-decoration: underline; }
+    .wiki-toc {
+      display: inline-block;
+      min-width: 220px;
+      max-width: 100%;
+      margin: 6px 0 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .wiki-toc-title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); margin-bottom: 6px; }
+    .wiki-toc ol { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+    .wiki-toc a { color: var(--accent-2); text-decoration: none; }
+    .wiki-toc a:hover { text-decoration: underline; }
+    .wiki-infobox {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 12.5px;
+    }
+    @media (max-width: 859px) {
+      .wiki-infobox { order: -1; }
+    }
+    .wiki-infobox-title {
+      background: linear-gradient(135deg, var(--panel-2), var(--panel-3));
+      padding: 10px 12px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .wiki-infobox-sub { font-size: 11px; color: var(--text-dim); font-family: inherit; font-weight: 500; }
+    .wiki-infobox-img img { display: block; width: 100%; height: auto; }
+    .wiki-infobox-cap {
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .wiki-infobox table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .wiki-infobox th, .wiki-infobox td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: normal;
+      vertical-align: top;
+      text-align: left;
+    }
+    .wiki-infobox th {
+      width: 44%;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .wiki-infobox td { color: var(--text); font-variant-numeric: tabular-nums; }
+    .wiki-infobox tr:last-child th, .wiki-infobox tr:last-child td { border-bottom: none; }
+    .wiki-infobox-section {
+      background: rgba(255, 177, 0, 0.1);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wiki-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .wiki-figure {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-direction: column;
+    }
+    .wiki-figure img { display: block; width: 100%; height: auto; }
+    .wiki-figure figcaption {
+      padding: 8px 11px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .wiki-list { margin: 8px 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--text); }
+    .wiki-list li { margin-bottom: 4px; }
+
     footer { text-align: center; color: var(--text-faint); font-size: 12px; margin-top: 26px; }
 
     @media (max-width: 640px) {
@@ -437,27 +581,113 @@
       <button class="tab-btn" role="tab" data-tab="history" aria-selected="false" aria-controls="panel-history" id="tab-history">History</button>
     </nav>
 
-    <!-- HOME -->
+    <!-- HOME (Wikipedia-style Article with Live Infobox & Gallery) -->
     <div class="tab-panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
       <section>
-        <h2>Live Snapshot</h2>
-        <div class="kpi-grid" id="homeSnapshotGrid" style="margin-top:12px;"></div>
+        <div class="wiki-layout">
+          <article class="wiki-article">
+            <h1 class="wiki-title" id="wikiArticleTitle">United</h1>
+            <p class="wiki-hatnote">From United Clan Almanac · Live statistics synced automatically via Cloudflare Workers + D1</p>
+
+            <p id="wikiLead">
+              <strong>United</strong> (tag <code>#2U0PYRUU2</code>) is a <em>Clash of Clans</em> clan founded on Friday, 7 August 2026 by <strong>Boss_Hoss</strong> and <strong>Tito</strong>. Live clan statistics load automatically once connected to the API.
+            </p>
+
+            <div class="wiki-toc" aria-label="Contents">
+              <div class="wiki-toc-title">Contents</div>
+              <ol>
+                <li><a href="#wiki-history">History</a></li>
+                <li><a href="#wiki-structure">Clan structure and rules</a></li>
+                <li><a href="#wiki-wars">Wars and Clan War League</a></li>
+                <li><a href="#wiki-capital">Clan Capital</a></li>
+                <li><a href="#wiki-roster">Roster overview</a></li>
+                <li><a href="#wiki-gallery">Gallery</a></li>
+              </ol>
+            </div>
+
+            <h2 id="wiki-history">History</h2>
+            <p>
+              <strong>United</strong> was established on <strong>7 August 2026</strong> by co-founders <strong>Boss_Hoss</strong> and <strong>Tito</strong>. Both players had previously played together in a clan called <em>Clan for Wars</em> in late 2025 and early 2026, before that clan was discontinued in July 2026 as its leadership stepped back for university studies and competitive exam preparation.
+            </p>
+            <p>
+              Following a period of hopping between clans, Tito proposed to Boss_Hoss that they build a permanent home together, and United was born. Their longtime friend <strong>Ankan</strong> joined soon afterward, and regular Clan Notices were posted to recruit steady new members.
+            </p>
+            <div id="wikiHistoryHighlights"></div>
+
+            <h2 id="wiki-structure">Clan structure and rules</h2>
+            <p>
+              Initially, all members—regardless of Town Hall level—are granted the <strong>Elder</strong> role as the clan grows, while the <strong>Co-leader</strong> role is reserved for the main accounts of the founders (Boss_Hoss and Tito) and longtime friend Ankan.
+            </p>
+            <p id="wikiRolesSummary"></p>
+
+            <h2 id="wiki-wars">Wars and Clan War League</h2>
+            <p id="wikiWarsSummary"></p>
+            <ul class="wiki-list" id="wikiCwlList"></ul>
+
+            <h2 id="wiki-capital">Clan Capital</h2>
+            <p id="wikiCapitalSummary"></p>
+
+            <h2 id="wiki-roster">Roster overview</h2>
+            <p id="wikiRosterSummary"></p>
+
+            <h2 id="wiki-gallery">Gallery</h2>
+            <p>Historical and current clan banners preserved chronologically:</p>
+            <div class="wiki-gallery">
+              <figure class="wiki-figure">
+                <img src="/assets/images/united-clan-banner-2026-08-21.jpeg" alt="United Clan banner, 21 August 2026">
+                <figcaption><strong>21 August 2026</strong> · Early banner from United's founding month</figcaption>
+              </figure>
+              <figure class="wiki-figure">
+                <img src="/assets/images/united-clan-banner-2027-01-01.jpeg" alt="United Clan banner, 1 January 2027">
+                <figcaption><strong>1 January 2027</strong> · Current banner</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <aside class="wiki-infobox" aria-label="Clan summary infobox">
+            <div class="wiki-infobox-title">
+              <span id="wikiInfoName">United</span>
+              <div class="wiki-infobox-sub" id="wikiInfoTag">#2U0PYRUU2</div>
+            </div>
+            <div class="wiki-infobox-img">
+              <img src="/assets/images/united-clan-banner-2027-01-01.jpeg" alt="United Clan banner, 1 January 2027">
+            </div>
+            <div class="wiki-infobox-cap">United Clan banner · 1 January 2027</div>
+            <table>
+              <tbody>
+                <tr><th>Founded</th><td>7 August 2026</td></tr>
+                <tr><th>Founders</th><td>Boss_Hoss, Tito</td></tr>
+                <tr><th>Clan Level</th><td id="ibLevel">—</td></tr>
+                <tr><th>Members</th><td id="ibMembers">—</td></tr>
+                <tr><th>Clan Points</th><td id="ibPoints">—</td></tr>
+                <tr><th>Builder Base Pts</th><td id="ibBuilderPts">—</td></tr>
+              </tbody>
+            </table>
+            <div class="wiki-infobox-section">Wars &amp; CWL</div>
+            <table>
+              <tbody>
+                <tr><th>All-Time Record</th><td id="ibWarRecord">—</td></tr>
+                <tr><th>Win Rate</th><td id="ibWinRate">—</td></tr>
+                <tr><th>Win Streak</th><td id="ibWinStreak">—</td></tr>
+                <tr><th>Current War</th><td id="ibCurrentWar">—</td></tr>
+                <tr><th>Latest CWL</th><td id="ibLatestCwl">—</td></tr>
+              </tbody>
+            </table>
+            <div class="wiki-infobox-section">Clan Capital</div>
+            <table>
+              <tbody>
+                <tr><th>Capital Peak</th><td id="ibCapLevel">—</td></tr>
+                <tr><th>Capital League</th><td id="ibCapLeague">—</td></tr>
+                <tr><th>Capital Points</th><td id="ibCapPoints">—</td></tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
       </section>
 
       <section>
-        <h2 style="margin-bottom:12px;">Welcome to United</h2>
-        <p><strong>Clan creation date:</strong> Friday, 7 August 2026</p>
-        <div class="clan-banner">
-          <img src="/assets/images/united-clan-banner-2026-08-21.jpeg" alt="United Clan banner, 21 August 2026">
-          <div class="clan-banner-caption">United Clan banner · 21 August 2026</div>
-        </div>
-        <p>The clan was created by Boss_Hoss and Tito on the date above. Both of them played together in a clan named <em>Clan for Wars</em> in late 2025 and early 2026. The clan was discontinued in July 2026, as its leader and co-leaders became busy with university studies and preparation for competitive examinations.</p>
-        <p>This resulted in the other members of Clan for Wars having to find new clans. After some gradual hopping between clans, Tito proposed to Boss_Hoss that they find a place where they could settle, and this clan was formed.</p>
-        <h2 class="spaced">Initial days</h2>
-        <p>Initially, we tried to get members into the clan. Our good old friend Ankan joined the clan. We regularly posted Clan Notices to attract new players.</p>
-        <h2 class="spaced">Clan Rules</h2>
-        <p>Initially, all members, regardless of Town Hall level, are given the Elder role. This requirement will gradually change as the clan develops.</p>
-        <p>The Co-leader role is currently reserved for the main accounts of the founding members, Boss_Hoss and Tito, and our good old friend Ankan.</p>
+        <h2>Quick Navigation</h2>
+        <div class="kpi-grid" id="homeSnapshotGrid" style="margin-top:12px;"></div>
       </section>
     </div>
 
@@ -929,7 +1159,22 @@
           buttons[next].focus();
           activateTab(buttons[next].dataset.tab, true);
         });
-        window.addEventListener("hashchange", () => activateTab(window.location.hash.replace("#", ""), false));
+        window.addEventListener("hashchange", () => {
+          const h = window.location.hash.replace("#", "");
+          if (h.startsWith("wiki-")) {
+            activateTab("home", false);
+            document.getElementById(h)?.scrollIntoView({ behavior: "smooth" });
+          } else {
+            activateTab(h, false);
+          }
+        });
+        document.querySelectorAll("#panel-home .wiki-toc a[href^='#wiki-']").forEach(a => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const id = a.getAttribute("href").slice(1);
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+          });
+        });
 
         document.getElementById("refreshBtn").addEventListener("click", loadDashboard);
         document.addEventListener("visibilitychange", () => {
@@ -1053,16 +1298,90 @@
       }
 
       function renderHomeSnapshot(data, activeMembers) {
-        const { clan, war, cwl_history } = data;
+        const { clan, war, cwl_history, history } = data;
         const topDonator = [...activeMembers].sort((a, b) => (b.donations || 0) - (a.donations || 0))[0];
-        const latestCwl = (cwl_history?.seasons || []).filter(s => s.state === "ended")[0];
+        const topTrophy = [...activeMembers].sort((a, b) => (b.trophies || 0) - (a.trophies || 0))[0];
+        const endedCwl = [...((cwl_history?.seasons || []).filter(s => s.state === "ended"))]
+          .sort((a, b) => (b.season || "").localeCompare(a.season || ""));
+        const latestCwl = endedCwl[0];
+
+        const wins = Number(clan?.war_wins || 0);
+        const losses = Number(clan?.war_losses || 0);
+        const ties = Number(clan?.war_ties || 0);
+        const totalWars = wins + losses + ties;
+        const winRate = totalWars ? `${((wins / totalWars) * 100).toFixed(1)}%` : "—";
+        const capLeague = normalizeCapitalLeagueName(clan?.capital_league_name);
 
         const warText = war?.state === "inWar"
           ? `${war.clan_stars ?? 0}★ vs ${war.opponent_stars ?? 0}★`
           : (WAR_LABELS[war?.state] || "—");
 
+        // Populate Wikipedia-style Infobox
+        document.getElementById("wikiArticleTitle").textContent = clan?.name || "United";
+        document.getElementById("wikiInfoName").textContent = clan?.name || "United";
+        document.getElementById("wikiInfoTag").textContent = clan?.tag || CLAN_TAG;
+        document.getElementById("ibLevel").textContent = `Level ${clan?.clan_level ?? "—"}`;
+        document.getElementById("ibMembers").textContent = `${activeMembers.length} / 50`;
+        document.getElementById("ibPoints").textContent = num(clan?.clan_points);
+        document.getElementById("ibBuilderPts").textContent = num(clan?.clan_builder_base_points);
+        document.getElementById("ibWarRecord").textContent = `${wins} W – ${losses} L – ${ties} T`;
+        document.getElementById("ibWinRate").textContent = winRate;
+        document.getElementById("ibWinStreak").textContent = String(clan?.war_win_streak ?? 0);
+        document.getElementById("ibCurrentWar").textContent = war?.opponent_name ? `${warText} vs ${war.opponent_name}` : warText;
+        document.getElementById("ibLatestCwl").textContent = latestCwl ? `${latestCwl.league} (#${latestCwl.final_position})` : "—";
+        document.getElementById("ibCapLevel").textContent = `Level ${clan?.capital_level ?? "—"}`;
+        document.getElementById("ibCapLeague").textContent = capLeague;
+        document.getElementById("ibCapPoints").textContent = num(clan?.clan_capital_points);
+
+        // Dynamic Lead paragraph
+        document.getElementById("wikiLead").innerHTML =
+          `<strong>${esc(clan?.name || "United")}</strong> (tag <code>${esc(clan?.tag || CLAN_TAG)}</code>) is a Level <strong>${clan?.clan_level ?? "—"}</strong> <em>Clash of Clans</em> clan founded on <strong>7 August 2026</strong> by <strong>Boss_Hoss</strong> and <strong>Tito</strong>. As of the latest live sync, the clan fields <strong>${activeMembers.length}</strong> active members with <strong>${num(clan?.clan_points)}</strong> clan points, a <strong>Level ${clan?.capital_level ?? "—"}</strong> Clan Capital competing in <strong>${esc(capLeague)}</strong>, and an all-time war record of <strong>${wins}–${losses}${ties ? `–${ties}` : ""}</strong>.`;
+
+        // History Highlights (from automatic timeline events)
+        const levelMilestones = (history || [])
+          .filter(h => h.event_type === "clan_level")
+          .sort((a, b) => (a.event_time || "").localeCompare(b.event_time || ""));
+        const latestLevelEv = levelMilestones[levelMilestones.length - 1];
+        document.getElementById("wikiHistoryHighlights").innerHTML = levelMilestones.length
+          ? `<p>Since its founding, United has progressed through <strong>${levelMilestones.length}</strong> clan level promotions${latestLevelEv ? `, most recently reaching <strong>${esc(latestLevelEv.title.replace(/^Promoted to /, ""))}</strong> on <strong>${esc(fmtDate(latestLevelEv.event_time))}</strong>` : ""}. See the full timeline in the <a class="wiki-link" data-jump="history">History tab</a>.</p>`
+          : "";
+
+        // Roles summary
+        const roleCounts = { leader: 0, coLeader: 0, admin: 0, member: 0 };
+        activeMembers.forEach(m => {
+          if (m.role in roleCounts) roleCounts[m.role] += 1;
+          else roleCounts.member += 1;
+        });
+        document.getElementById("wikiRolesSummary").innerHTML =
+          `The active roster currently comprises <strong>${roleCounts.leader}</strong> Leader, <strong>${roleCounts.coLeader}</strong> Co-leader${roleCounts.coLeader === 1 ? "" : "s"}, <strong>${roleCounts.admin}</strong> Elder${roleCounts.admin === 1 ? "" : "s"}, and <strong>${roleCounts.member}</strong> Member${roleCounts.member === 1 ? "" : "s"}.`;
+
+        // Wars & CWL summary
+        document.getElementById("wikiWarsSummary").innerHTML =
+          `United has fought <strong>${totalWars}</strong> recorded classic wars with <strong>${wins}</strong> wins, <strong>${losses}</strong> losses, and <strong>${ties}</strong> ties (<strong>${winRate}</strong> win rate). ${war?.state === "inWar" && war.opponent_name ? `The clan is currently in a <strong>${war.team_size}v${war.team_size}</strong> war against <strong>${esc(war.opponent_name)}</strong> (${war.clan_stars ?? 0}★ to ${war.opponent_stars ?? 0}★). ` : ""}Full scores and attacks are available on the <a class="wiki-link" data-jump="war">War tab</a>.`;
+
+        document.getElementById("wikiCwlList").innerHTML = endedCwl.map((s, idx) =>
+          `<li><strong>${esc(s.season.slice(0, 7))}</strong>: ${esc(s.league)} — Finished <strong>#${s.final_position}</strong> (${s.stars} stars, ${s.wins}–${s.losses} record, ${esc(inferCwlOutcome(s, endedCwl, idx))}).</li>`
+        ).join("");
+
+        // Capital summary
+        const capEvents = (history || []).filter(h => h.event_type === "capital_level" || h.event_type === "capital_league");
+        const latestCap = [...capEvents].sort((a, b) => (b.event_time || "").localeCompare(a.event_time || ""))[0];
+        document.getElementById("wikiCapitalSummary").innerHTML =
+          `United unlocked the Clan Capital on <strong>13 August 2026</strong> and has since upgraded Capital Peak to <strong>Level ${clan?.capital_level ?? "—"}</strong> with <strong>${num(clan?.clan_capital_points)}</strong> Capital Points in <strong>${esc(capLeague)}</strong>${latestCap ? ` (latest milestone: <strong>${esc(latestCap.title)}</strong> on ${esc(fmtDate(latestCap.event_time))})` : ""}. Explore the live progression ladder on the <a class="wiki-link" data-jump="capital">Capital tab</a>.`;
+
+        // Roster summary
+        const avgTh = activeMembers.length ? (activeMembers.reduce((s, m) => s + (m.town_hall_level || 0), 0) / activeMembers.length).toFixed(1) : "—";
+        const totalDon = activeMembers.reduce((s, m) => s + (m.donations || 0), 0);
+        document.getElementById("wikiRosterSummary").innerHTML =
+          `The clan currently has <strong>${activeMembers.length}</strong> active players averaging <strong>Town Hall ${esc(avgTh)}</strong>, with <strong>${num(totalDon)}</strong> donations recorded this season.${topDonator ? ` Top donator: <strong>${esc(topDonator.name)}</strong> (${num(topDonator.donations)}).` : ""}${topTrophy ? ` Highest trophies: <strong>${esc(topTrophy.name)}</strong> (${num(topTrophy.trophies)}).` : ""} View the full sortable roster on the <a class="wiki-link" data-jump="members">Members tab</a>.`;
+
+        document.querySelectorAll("#panel-home .wiki-link[data-jump]").forEach(el => {
+          el.addEventListener("click", () => activateTab(el.dataset.jump, true));
+        });
+
+        // Quick navigation cards
         const cards = [
-          { tab: "capital", cls: "highlight", l: "Clan Capital", v: `Level ${clan?.capital_level ?? "—"}`, s: `${clan?.capital_league_name || "—"} · ${num(clan?.clan_capital_points)} pts` },
+          { tab: "capital", cls: "highlight", l: "Clan Capital", v: `Level ${clan?.capital_level ?? "—"}`, s: `${capLeague} · ${num(clan?.clan_capital_points)} pts` },
           { tab: "war", cls: war?.state === "inWar" ? "info" : "", l: "Current War", v: warText, s: war?.opponent_name ? `vs ${war.opponent_name}` : "No active war" },
           { tab: "members", cls: "", l: "Active Roster", v: `${activeMembers.length} / 50`, s: topDonator ? `Top donator: ${topDonator.name} (${num(topDonator.donations)})` : "" },
           { tab: "cwl", cls: "", l: "Latest CWL", v: latestCwl ? latestCwl.league.replace(" League ", " ") : "—", s: latestCwl ? `${latestCwl.season.slice(0, 7)} · Pos #${latestCwl.final_position}` : "" }
