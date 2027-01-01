@@ -616,7 +616,7 @@
         <div class="stat-pill"><div class="v" id="statMembers">—</div><div class="l">Members</div></div>
         <div class="stat-pill"><div class="v" id="statPoints">—</div><div class="l">Points</div></div>
         <div class="stat-pill gold"><div class="v" id="statCapital">—</div><div class="l">Capital Peak</div></div>
-        <div class="stat-pill"><div class="v" id="statWarRecord">—</div><div class="l">War W-L</div></div>
+        <div class="stat-pill"><div class="v" id="statWarRecord">—</div><div class="l">War W–L</div></div>
       </div>
     </header>
 
@@ -642,7 +642,6 @@
       <section>
         <article class="wiki-article">
           <h1 class="wiki-title" id="wikiArticleTitle">United</h1>
-          <p class="wiki-hatnote">Live clan profile · Automatically updated every 15 minutes</p>
 
           <aside class="wiki-infobox" aria-label="Clan summary infobox">
             <div class="wiki-infobox-title">
@@ -963,7 +962,7 @@
                 <th class="num">Pos</th>
                 <th class="num">Stars</th>
                 <th class="num">Destro</th>
-                <th class="num">W-L-T</th>
+                <th class="num">W–L–T</th>
                 <th>Outcome</th>
               </tr>
             </thead>
@@ -1028,7 +1027,7 @@
       </section>
     </div>
 
-    <footer>United Clan Dashboard · Live data via Cloudflare Workers + D1 · Auto-refreshes every 60s</footer>
+    <footer>United Clan Dashboard · Live data via Cloudflare Workers + D1 · Automatically updated every 15 minutes</footer>
   </div>
   <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
 
@@ -1351,7 +1350,7 @@
           document.getElementById("statMembers").textContent = clan.members ?? active.length;
           document.getElementById("statPoints").textContent = num(clan.clan_points);
           document.getElementById("statCapital").textContent = clan.capital_level ?? "—";
-          document.getElementById("statWarRecord").textContent = `${clan.war_wins ?? 0}-${clan.war_losses ?? 0}`;
+          document.getElementById("statWarRecord").textContent = `${clan.war_wins ?? 0}–${clan.war_losses ?? 0}`;
         }
         document.getElementById("membersTabCount").textContent = String(active.length);
 
@@ -1881,7 +1880,7 @@
             <td class="num">#${s.final_position ?? "—"}</td>
             <td class="num">${num(s.stars)}</td>
             <td class="num">${pct(s.destruction)}</td>
-            <td class="num">${s.wins ?? 0}-${s.losses ?? 0}-${s.ties ?? 0}</td>
+            <td class="num">${s.wins ?? 0}–${s.losses ?? 0}–${s.ties ?? 0}</td>
             <td>${outcomeBadge(inferCwlOutcome(s, ended, idx))}</td>
           </tr>
         `).join("");
