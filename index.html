@@ -255,7 +255,53 @@
     .delta-up { color: var(--win); font-size: 10.5px; margin-left: 4px; font-weight: 700; }
     .delta-down { color: var(--lose); font-size: 10.5px; margin-left: 4px; font-weight: 700; }
     .ratio-good { color: var(--win); font-weight: 600; }
-    .ratio-low { color: var(--text-dim); }
+    .ratio-neutral { color: var(--text-dim); }
+
+    /* Visual Charts & Highlights */
+    .split-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 760px) { .split-grid { grid-template-columns: 1fr 1fr; } }
+
+    .svg-chart { width: 100%; height: 185px; display: block; }
+    .chart-bar-cwl { fill: var(--accent); opacity: 0.85; transition: opacity 160ms ease; }
+    .chart-bar-cwl:hover { opacity: 1; }
+    .chart-label { fill: var(--text-dim); font-size: 11px; }
+    .chart-val { fill: var(--text); font-size: 11px; font-weight: 700; }
+
+    .record-bar {
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.06); margin: 12px 0 8px;
+    }
+    .record-bar-win { background: var(--win); height: 100%; }
+    .record-bar-tie { background: var(--text-faint); height: 100%; }
+    .record-bar-loss { background: var(--lose); opacity: 0.82; height: 100%; }
+    .record-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-dim); }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+    .top-donors-list { display: grid; gap: 9px; }
+    .donor-row { display: grid; grid-template-columns: 24px minmax(0, 120px) 1fr 56px; align-items: center; gap: 8px; font-size: 12.5px; }
+    .donor-rank { color: var(--accent); font-weight: 800; font-size: 11.5px; }
+    .donor-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+
+    .journey-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; }
+    .journey-pill {
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--text); font-weight: 600;
+    }
+    .journey-arrow { color: var(--text-faint); font-size: 11px; }
+
+    .scroll-top-btn {
+      position: fixed; right: 16px; bottom: 18px; z-index: 40;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--panel-2); color: var(--accent);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      font-size: 17px; font-weight: 800; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .scroll-top-btn.show { display: inline-flex; }
+    .scroll-top-btn:hover { background: var(--accent); color: #1b1200; transform: translateY(-2px); }
 
     .star-pill { font-weight: 700; letter-spacing: 0.5px; }
     .star-3 { color: var(--accent); }
@@ -610,6 +656,7 @@
             <table>
               <tbody>
                 <tr><th>Founded</th><td>7 August 2026</td></tr>
+                <tr><th>Clan Age</th><td id="ibAge">—</td></tr>
                 <tr><th>Founders</th><td>Boss_Hoss, Tito</td></tr>
                 <tr><th>Clan Level</th><td id="ibLevel">—</td></tr>
                 <tr><th>Members</th><td id="ibMembers">—</td></tr>
@@ -706,8 +753,16 @@
           <h2>Roster Overview</h2>
         </div>
         <div class="kpi-grid" id="memberStatsGrid"></div>
-        <h3 style="margin-top:18px;">Town Hall Distribution</h3>
-        <div class="bar-chart" id="thDistribution"></div>
+        <div class="split-grid" style="margin-top:18px;">
+          <div>
+            <h3>Town Hall Distribution</h3>
+            <div class="bar-chart" id="thDistribution"></div>
+          </div>
+          <div>
+            <h3>Top Contributors (Donations)</h3>
+            <div class="top-donors-list" id="topDonorsChart"></div>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -732,7 +787,9 @@
                 <th class="sortable" data-sort="name">Name</th>
                 <th>Role</th>
                 <th class="num sortable" data-sort="town_hall_level">TH</th>
+                <th class="num sortable" data-sort="exp_level">XP</th>
                 <th class="num sortable" data-sort="trophies">Trophies</th>
+                <th class="num sortable" data-sort="builder_base_trophies">BB</th>
                 <th class="num sortable" data-sort="donations">Donated</th>
                 <th class="num sortable" data-sort="donations_received">Received</th>
                 <th class="num sortable" data-sort="ratio">Ratio</th>
@@ -746,7 +803,7 @@
 
       <section id="formerMembersSec" style="display:none;">
         <details class="season-details">
-          <summary>Former Members (<span id="formerMembersCount">0</span>) — Previously seen in roster</summary>
+          <summary>Past Members (<span id="formerMembersCount">0</span>) — Archived roster history</summary>
           <div class="season-content table-scroll">
             <table>
               <thead>
@@ -773,6 +830,7 @@
           <h2>All-Time War Record</h2>
         </div>
         <div class="kpi-grid" id="warRecordGrid"></div>
+        <div id="warRecordBar"></div>
       </section>
 
       <section>
@@ -884,6 +942,14 @@
           <h2>All-Time CWL Summary</h2>
         </div>
         <div class="kpi-grid" id="cwlAllTimeGrid"></div>
+        <div id="cwlJourneyWrap" style="margin-top:16px;">
+          <h3>League Journey</h3>
+          <div class="journey-strip" id="cwlJourneyStrip"></div>
+        </div>
+        <div id="cwlStarsChartWrap" style="margin-top:18px;">
+          <h3>Stars Per Season</h3>
+          <div class="table-scroll" style="padding:10px;" id="cwlStarsChart"></div>
+        </div>
       </section>
 
       <section id="pastCwlSeasonsSec" style="display:none;">
@@ -948,6 +1014,7 @@
             <button type="button" class="filter-pill" data-hsort="asc">Oldest first</button>
           </div>
         </div>
+        <div class="kpi-grid" id="historyStatsGrid" style="margin-bottom:14px;"></div>
         <div class="controls-row">
           <div class="pill-group" id="historyFilterGroup">
             <button type="button" class="filter-pill active" data-htype="all">All</button>
@@ -963,6 +1030,7 @@
 
     <footer>United Clan Dashboard · Live data via Cloudflare Workers + D1 · Auto-refreshes every 60s</footer>
   </div>
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
 
   <script>
     (() => {
@@ -1188,6 +1256,11 @@
         document.addEventListener("visibilitychange", () => {
           if (!document.hidden) loadDashboard();
         });
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => {
+          scrollTopBtn.classList.toggle("show", window.scrollY > 380);
+        }, { passive: true });
+        scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
         // Member search, role filter, sort
         document.getElementById("memberSearch").addEventListener("input", e => {
@@ -1325,9 +1398,11 @@
           : (WAR_LABELS[war?.state] || "—");
 
         // Populate Wikipedia-style Infobox
+        const daysActive = Math.max(0, Math.floor((Date.now() - Date.parse("2026-08-07T00:00:00Z")) / 86400000));
         document.getElementById("wikiArticleTitle").textContent = clan?.name || "United";
         document.getElementById("wikiInfoName").textContent = clan?.name || "United";
         document.getElementById("wikiInfoTag").textContent = clan?.tag || CLAN_TAG;
+        document.getElementById("ibAge").textContent = `${num(daysActive)} days`;
         document.getElementById("ibLevel").textContent = `Level ${clan?.clan_level ?? "—"}`;
         document.getElementById("ibMembers").textContent = `${activeMembers.length} / 50`;
         document.getElementById("ibPoints").textContent = num(clan?.clan_points);
@@ -1410,14 +1485,19 @@
         const total = active.length;
         const avgTh = total ? (active.reduce((s, m) => s + (m.town_hall_level || 0), 0) / total).toFixed(1) : "—";
         const totalDon = active.reduce((s, m) => s + (m.donations || 0), 0);
+        const avgDon = total ? Math.round(totalDon / total) : 0;
         const topDon = [...active].sort((a, b) => (b.donations || 0) - (a.donations || 0))[0];
         const topTrophy = [...active].sort((a, b) => (b.trophies || 0) - (a.trophies || 0))[0];
+        const topExp = [...active].sort((a, b) => (b.exp_level || 0) - (a.exp_level || 0))[0];
+        const topBb = [...active].sort((a, b) => (b.builder_base_trophies || 0) - (a.builder_base_trophies || 0))[0];
 
         document.getElementById("memberStatsGrid").innerHTML = `
           <div class="kpi-card info"><div class="l">Active Roster</div><div class="v">${total}</div><div class="s">Avg TH ${esc(avgTh)}</div></div>
-          <div class="kpi-card highlight"><div class="l">Total Donations</div><div class="v">${num(totalDon)}</div><div class="s">Current season</div></div>
-          <div class="kpi-card"><div class="l">Top Donator</div><div class="v" style="font-size:16px;">${esc(topDon?.name || "—")}</div><div class="s">${num(topDon?.donations)} donated</div></div>
-          <div class="kpi-card"><div class="l">Top Trophies</div><div class="v" style="font-size:16px;">${esc(topTrophy?.name || "—")}</div><div class="s">${num(topTrophy?.trophies)} trophies</div></div>
+          <div class="kpi-card highlight"><div class="l">Total Donations</div><div class="v">${num(totalDon)}</div><div class="s">Avg ${num(avgDon)} / member</div></div>
+          <div class="kpi-card"><div class="l">Top Donator</div><div class="v" style="font-size:15.5px;">${esc(topDon?.name || "—")}</div><div class="s">${num(topDon?.donations)} donated</div></div>
+          <div class="kpi-card"><div class="l">Top Trophies</div><div class="v" style="font-size:15.5px;">${esc(topTrophy?.name || "—")}</div><div class="s">${num(topTrophy?.trophies)} trophies</div></div>
+          <div class="kpi-card"><div class="l">Highest XP</div><div class="v" style="font-size:15.5px;">${esc(topExp?.name || "—")}</div><div class="s">Level ${topExp?.exp_level ?? "—"}</div></div>
+          <div class="kpi-card"><div class="l">Top Builder Base</div><div class="v" style="font-size:15.5px;">${esc(topBb?.name || "—")}</div><div class="s">${num(topBb?.builder_base_trophies)} trophies</div></div>
         `;
 
         const counts = {};
@@ -1434,6 +1514,23 @@
             <span class="bar-val">${counts[th]} (${Math.round((counts[th] / Math.max(1, total)) * 100)}%)</span>
           </div>
         `).join("") || `<div class="empty-state">No data yet.</div>`;
+
+        // Positive Top 5 Donation Highlights (celebrates generosity, never shames anyone)
+        const topDonors = [...active]
+          .filter(m => (m.donations || 0) > 0)
+          .sort((a, b) => (b.donations || 0) - (a.donations || 0))
+          .slice(0, 5);
+        const maxDon = Math.max(1, ...topDonors.map(m => m.donations || 0));
+        document.getElementById("topDonorsChart").innerHTML = topDonors.length
+          ? topDonors.map((m, i) => `
+              <div class="donor-row">
+                <span class="donor-rank">#${i + 1}</span>
+                <span class="donor-name">${esc(m.name || "—")}</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.round(((m.donations || 0) / maxDon) * 100)}%; background:linear-gradient(90deg, var(--accent), #ffcf4d);"></div></div>
+                <span class="bar-val">${num(m.donations)}</span>
+              </div>
+            `).join("")
+          : `<div class="empty-state">No donations yet this season.</div>`;
       }
 
       function renderMembersTable(data, activeArg, formerArg) {
@@ -1474,7 +1571,7 @@
             const deltaHtml = delta > 0 ? `<span class="delta-up">▲${delta}</span>` : delta < 0 ? `<span class="delta-down">▼${Math.abs(delta)}</span>` : "";
             const rec = m.donations_received || 0;
             const ratioStr = rec > 0 ? ((m.donations || 0) / rec).toFixed(2) : (m.donations || 0) > 0 ? "∞" : "—";
-            const ratioCls = ((m.donations || 0) >= rec && (m.donations || 0) > 0) ? "ratio-good" : "ratio-low";
+            const ratioCls = ((m.donations || 0) >= rec && (m.donations || 0) > 0) ? "ratio-good" : "ratio-neutral";
 
             return `
               <tr>
@@ -1482,7 +1579,9 @@
                 <td><strong>${esc(m.name || "—")}</strong></td>
                 <td><span class="role-badge ${roleClass(m.role)}">${esc(roleLabel(m.role))}</span></td>
                 <td class="num"><span class="th-badge">TH${m.town_hall_level ?? "—"}</span></td>
+                <td class="num">${m.exp_level ?? "—"}</td>
                 <td class="num">${num(m.trophies)}</td>
+                <td class="num">${num(m.builder_base_trophies)}</td>
                 <td class="num">${num(m.donations)}</td>
                 <td class="num">${num(rec)}</td>
                 <td class="num"><span class="${ratioCls}">${ratioStr}</span></td>
@@ -1528,6 +1627,22 @@
           <div class="kpi-card info"><div class="l">Win Rate</div><div class="v">${winRate}</div><div class="s">${totalWars} total wars</div></div>
           <div class="kpi-card highlight"><div class="l">Win Streak</div><div class="v">${clan?.war_win_streak ?? 0}</div></div>
         `;
+
+        const wPct = totalWars ? (wins / totalWars) * 100 : 0;
+        const tPct = totalWars ? (ties / totalWars) * 100 : 0;
+        const lPct = totalWars ? (losses / totalWars) * 100 : 0;
+        document.getElementById("warRecordBar").innerHTML = totalWars ? `
+          <div class="record-bar" aria-label="War win loss tie ratio">
+            <div class="record-bar-win" style="width:${wPct.toFixed(1)}%"></div>
+            <div class="record-bar-tie" style="width:${tPct.toFixed(1)}%"></div>
+            <div class="record-bar-loss" style="width:${lPct.toFixed(1)}%"></div>
+          </div>
+          <div class="record-legend">
+            <span><span class="legend-dot" style="background:var(--win);"></span>Wins (${wPct.toFixed(1)}%)</span>
+            <span><span class="legend-dot" style="background:var(--text-faint);"></span>Ties (${tPct.toFixed(1)}%)</span>
+            <span><span class="legend-dot" style="background:var(--lose);"></span>Losses (${lPct.toFixed(1)}%)</span>
+          </div>
+        ` : "";
 
         const warBadge = document.getElementById("warBadge");
         const warCountdown = document.getElementById("warCountdown");
@@ -1727,6 +1842,38 @@
           <div class="kpi-card"><div class="l">Best Finish</div><div class="v">${bestFinish < 99 ? `#${bestFinish}` : "—"}</div></div>
         `;
 
+        // Chronological League Journey & Stars SVG Bar Chart
+        const chron = [...ended].reverse();
+        document.getElementById("cwlJourneyStrip").innerHTML = chron.map((s, i) =>
+          `${i > 0 ? '<span class="journey-arrow">→</span>' : ""}<span class="journey-pill">${esc(s.season.slice(0, 7))}: ${esc((s.league || "").replace(" League ", " "))}</span>`
+        ).join("");
+
+        const svgW = Math.max(360, chron.length * 100);
+        const svgH = 180;
+        const padT = 26;
+        const padB = 34;
+        const chartH = svgH - padT - padB;
+        const maxStars = Math.max(1, ...chron.map(s => Number(s.stars) || 0));
+        const step = (svgW - 40) / chron.length;
+        const barW = Math.min(54, step * 0.62);
+        const bars = chron.map((s, i) => {
+          const val = Number(s.stars) || 0;
+          const bh = Math.max(6, (val / maxStars) * chartH);
+          const x = 20 + i * step + (step - barW) / 2;
+          const y = padT + chartH - bh;
+          return `
+            <g>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" class="chart-bar-cwl">
+                <title>${esc(`${s.season.slice(0, 7)} (${s.league}): ${val} stars, Pos #${s.final_position}`)}</title>
+              </rect>
+              <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" class="chart-val">${val}★</text>
+              <text x="${(x + barW / 2).toFixed(1)}" y="${svgH - 12}" text-anchor="middle" class="chart-label">${esc(s.season.slice(0, 7))}</text>
+            </g>
+          `;
+        }).join("");
+        document.getElementById("cwlStarsChart").innerHTML =
+          `<svg viewBox="0 0 ${svgW} ${svgH}" class="svg-chart" role="img" aria-label="CWL stars per season">${bars}</svg>`;
+
         document.getElementById("pastCwlSeasonsBody").innerHTML = ended.map((s, idx) => `
           <tr>
             <td><strong>${esc(s.season.slice(0, 7))}</strong></td>
@@ -1826,7 +1973,21 @@
 
       /* ---------- CLAN HISTORY TAB ---------- */
       function renderHistory(data) {
-        let events = [...(data.history || [])];
+        const allEvs = data.history || [];
+        const clanLvlCount = allEvs.filter(e => e.event_type === "clan_level").length;
+        const capLvlCount = allEvs.filter(e => e.event_type === "capital_level").length;
+        const capLeagueCount = allEvs.filter(e => e.event_type === "capital_league").length;
+        const daysSince = Math.max(0, Math.floor((Date.now() - Date.parse("2026-08-07T00:00:00Z")) / 86400000));
+        const avgDaysPerLvl = clanLvlCount > 0 ? Math.round(daysSince / clanLvlCount) : "—";
+
+        document.getElementById("historyStatsGrid").innerHTML = `
+          <div class="kpi-card info"><div class="l">Days Active</div><div class="v">${num(daysSince)}</div><div class="s">Since 7 Aug 2026</div></div>
+          <div class="kpi-card highlight"><div class="l">Total Milestones</div><div class="v">${allEvs.length}</div></div>
+          <div class="kpi-card"><div class="l">Clan Promotions</div><div class="v">${clanLvlCount}</div><div class="s">~${avgDaysPerLvl} days avg</div></div>
+          <div class="kpi-card"><div class="l">Capital Upgrades</div><div class="v">${capLvlCount + capLeagueCount}</div><div class="s">${capLvlCount} lvl · ${capLeagueCount} league</div></div>
+        `;
+
+        let events = [...allEvs];
         if (state.historyFilter !== "all") {
           events = events.filter(e => e.event_type === state.historyFilter);
         }
