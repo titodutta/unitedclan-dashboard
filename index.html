@@ -102,7 +102,7 @@
     .live-bar {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 10px;
-      margin-bottom: 12px; padding: 6px 12px;
+      margin-top: 22px; margin-bottom: 10px; padding: 8px 14px;
       border-radius: 10px; background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
       font-size: 12px; color: var(--text-dim);
@@ -620,14 +620,6 @@
       </div>
     </header>
 
-    <div class="live-bar" id="updatedBanner">
-      <div class="live-status">
-        <span class="dot"></span>
-        <span id="updatedText">Loading live clan data…</span>
-      </div>
-      <button type="button" class="btn-refresh" id="refreshBtn">↻ Refresh</button>
-    </div>
-
     <nav class="tab-nav" role="tablist" aria-label="Dashboard sections" id="tabNav">
       <button class="tab-btn" role="tab" data-tab="home" aria-selected="true" aria-controls="panel-home" id="tab-home">Home</button>
       <button class="tab-btn" role="tab" data-tab="members" aria-selected="false" aria-controls="panel-members" id="tab-members">Members <span class="tab-count" id="membersTabCount">—</span></button>
@@ -1025,6 +1017,14 @@
         <div class="timeline" id="historyTimeline"></div>
         <div class="empty-state" id="historyEmpty" style="display:none;">No history events match this filter.</div>
       </section>
+    </div>
+
+    <div class="live-bar" id="updatedBanner">
+      <div class="live-status">
+        <span class="dot"></span>
+        <span id="updatedText">Loading live clan data…</span>
+      </div>
+      <button type="button" class="btn-refresh" id="refreshBtn">↻ Refresh</button>
     </div>
 
     <footer>United Clan Dashboard · Live data via Cloudflare Workers + D1 · Automatically updated every 15 minutes</footer>
