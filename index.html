@@ -536,8 +536,17 @@
     footer { text-align: center; color: var(--text-faint); font-size: 12px; margin-top: 26px; }
 
     @media (max-width: 640px) {
+      header.clan-header { padding: 14px; gap: 12px; }
       .clan-title h1 { font-size: 19px; }
-      .stat-pill { min-width: 72px; padding: 6px 10px; }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .stat-pill { min-width: 0; padding: 7px 4px; border-radius: 9px; }
+      .stat-pill .v { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .stat-pill .l { font-size: 8.5px; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .score-side .stars { font-size: 25px; }
       th, td { padding: 7px 7px; font-size: 12px; }
       section { padding: 15px; }
