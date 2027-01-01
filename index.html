@@ -389,15 +389,7 @@
     .clan-banner-caption { padding: 7px 10px; background: var(--panel-2); color: var(--text-dim); font-size: 11.5px; text-align: center; }
 
     /* Wikipedia-style Article Home Layout */
-    .wiki-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (min-width: 860px) {
-      .wiki-layout { grid-template-columns: minmax(0, 1fr) 295px; }
-    }
+    .wiki-article::after { content: ""; display: table; clear: both; }
     .wiki-article h1.wiki-title {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 26px;
@@ -424,6 +416,7 @@
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
     }
+    #wiki-gallery { clear: both; }
     .wiki-article p { font-size: 14.5px; line-height: 1.7; color: var(--text); margin: 0 0 12px; }
     .wiki-article p strong { color: var(--text); font-weight: 700; }
     .wiki-article a.wiki-link {
@@ -453,9 +446,17 @@
       border-radius: 12px;
       overflow: hidden;
       font-size: 12.5px;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 18px;
     }
-    @media (max-width: 859px) {
-      .wiki-infobox { order: -1; }
+    @media (min-width: 860px) {
+      .wiki-infobox {
+        float: right;
+        width: 295px;
+        max-width: 295px;
+        margin: 4px 0 18px 22px;
+      }
     }
     .wiki-infobox-title {
       background: linear-gradient(135deg, var(--panel-2), var(--panel-3));
@@ -584,65 +585,9 @@
     <!-- HOME (Wikipedia-style Article with Live Infobox & Gallery) -->
     <div class="tab-panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
       <section>
-        <div class="wiki-layout">
-          <article class="wiki-article">
-            <h1 class="wiki-title" id="wikiArticleTitle">United</h1>
-            <p class="wiki-hatnote">From United Clan Almanac · Live statistics synced automatically via Cloudflare Workers + D1</p>
-
-            <p id="wikiLead">
-              <strong>United</strong> (tag <code>#2U0PYRUU2</code>) is a <em>Clash of Clans</em> clan founded on Friday, 7 August 2026 by <strong>Boss_Hoss</strong> and <strong>Tito</strong>. Live clan statistics load automatically once connected to the API.
-            </p>
-
-            <div class="wiki-toc" aria-label="Contents">
-              <div class="wiki-toc-title">Contents</div>
-              <ol>
-                <li><a href="#wiki-history">History</a></li>
-                <li><a href="#wiki-structure">Clan structure and rules</a></li>
-                <li><a href="#wiki-wars">Wars and Clan War League</a></li>
-                <li><a href="#wiki-capital">Clan Capital</a></li>
-                <li><a href="#wiki-roster">Roster overview</a></li>
-                <li><a href="#wiki-gallery">Gallery</a></li>
-              </ol>
-            </div>
-
-            <h2 id="wiki-history">History</h2>
-            <p>
-              <strong>United</strong> was established on <strong>7 August 2026</strong> by co-founders <strong>Boss_Hoss</strong> and <strong>Tito</strong>. Both players had previously played together in a clan called <em>Clan for Wars</em> in late 2025 and early 2026, before that clan was discontinued in July 2026 as its leadership stepped back for university studies and competitive exam preparation.
-            </p>
-            <p>
-              Following a period of hopping between clans, Tito proposed to Boss_Hoss that they build a permanent home together, and United was born. Their longtime friend <strong>Ankan</strong> joined soon afterward, and regular Clan Notices were posted to recruit steady new members.
-            </p>
-            <div id="wikiHistoryHighlights"></div>
-
-            <h2 id="wiki-structure">Clan structure and rules</h2>
-            <p>
-              Initially, all members—regardless of Town Hall level—are granted the <strong>Elder</strong> role as the clan grows, while the <strong>Co-leader</strong> role is reserved for the main accounts of the founders (Boss_Hoss and Tito) and longtime friend Ankan.
-            </p>
-            <p id="wikiRolesSummary"></p>
-
-            <h2 id="wiki-wars">Wars and Clan War League</h2>
-            <p id="wikiWarsSummary"></p>
-            <ul class="wiki-list" id="wikiCwlList"></ul>
-
-            <h2 id="wiki-capital">Clan Capital</h2>
-            <p id="wikiCapitalSummary"></p>
-
-            <h2 id="wiki-roster">Roster overview</h2>
-            <p id="wikiRosterSummary"></p>
-
-            <h2 id="wiki-gallery">Gallery</h2>
-            <p>Historical and current clan banners preserved chronologically:</p>
-            <div class="wiki-gallery">
-              <figure class="wiki-figure">
-                <img src="/assets/images/united-clan-banner-2026-08-21.jpeg" alt="United Clan banner, 21 August 2026">
-                <figcaption><strong>21 August 2026</strong> · Early banner from United's founding month</figcaption>
-              </figure>
-              <figure class="wiki-figure">
-                <img src="/assets/images/united-clan-banner-2027-01-01.jpeg" alt="United Clan banner, 1 January 2027">
-                <figcaption><strong>1 January 2027</strong> · Current banner</figcaption>
-              </figure>
-            </div>
-          </article>
+        <article class="wiki-article">
+          <h1 class="wiki-title" id="wikiArticleTitle">United</h1>
+          <p class="wiki-hatnote">From United Clan Almanac · Live statistics synced automatically via Cloudflare Workers + D1</p>
 
           <aside class="wiki-infobox" aria-label="Clan summary infobox">
             <div class="wiki-infobox-title">
@@ -682,7 +627,61 @@
               </tbody>
             </table>
           </aside>
-        </div>
+
+          <p id="wikiLead">
+            <strong>United</strong> (tag <code>#2U0PYRUU2</code>) is a <em>Clash of Clans</em> clan founded on Friday, 7 August 2026 by <strong>Boss_Hoss</strong> and <strong>Tito</strong>. Live clan statistics load automatically once connected to the API.
+          </p>
+
+          <div class="wiki-toc" aria-label="Contents">
+            <div class="wiki-toc-title">Contents</div>
+            <ol>
+              <li><a href="#wiki-history">History</a></li>
+              <li><a href="#wiki-structure">Clan structure and rules</a></li>
+              <li><a href="#wiki-wars">Wars and Clan War League</a></li>
+              <li><a href="#wiki-capital">Clan Capital</a></li>
+              <li><a href="#wiki-roster">Roster overview</a></li>
+              <li><a href="#wiki-gallery">Gallery</a></li>
+            </ol>
+          </div>
+
+          <h2 id="wiki-history">History</h2>
+          <p>
+            <strong>United</strong> was established on <strong>7 August 2026</strong> by co-founders <strong>Boss_Hoss</strong> and <strong>Tito</strong>. Both players had previously played together in a clan called <em>Clan for Wars</em> in late 2025 and early 2026, before that clan was discontinued in July 2026 as its leadership stepped back for university studies and competitive exam preparation.
+          </p>
+          <p>
+            Following a period of hopping between clans, Tito proposed to Boss_Hoss that they build a permanent home together, and United was born. Their longtime friend <strong>Ankan</strong> joined soon afterward, and regular Clan Notices were posted to recruit steady new members.
+          </p>
+          <div id="wikiHistoryHighlights"></div>
+
+          <h2 id="wiki-structure">Clan structure and rules</h2>
+          <p>
+            Initially, all members—regardless of Town Hall level—are granted the <strong>Elder</strong> role as the clan grows, while the <strong>Co-leader</strong> role is reserved for the main accounts of the founders (Boss_Hoss and Tito) and longtime friend Ankan.
+          </p>
+          <p id="wikiRolesSummary"></p>
+
+          <h2 id="wiki-wars">Wars and Clan War League</h2>
+          <p id="wikiWarsSummary"></p>
+          <ul class="wiki-list" id="wikiCwlList"></ul>
+
+          <h2 id="wiki-capital">Clan Capital</h2>
+          <p id="wikiCapitalSummary"></p>
+
+          <h2 id="wiki-roster">Roster overview</h2>
+          <p id="wikiRosterSummary"></p>
+
+          <h2 id="wiki-gallery">Gallery</h2>
+          <p>Historical and current clan banners preserved chronologically:</p>
+          <div class="wiki-gallery">
+            <figure class="wiki-figure">
+              <img src="/assets/images/united-clan-banner-2026-08-21.jpeg" alt="United Clan banner, 21 August 2026">
+              <figcaption><strong>21 August 2026</strong> · Early banner from United's founding month</figcaption>
+            </figure>
+            <figure class="wiki-figure">
+              <img src="/assets/images/united-clan-banner-2027-01-01.jpeg" alt="United Clan banner, 1 January 2027">
+              <figcaption><strong>1 January 2027</strong> · Current banner</figcaption>
+            </figure>
+          </div>
+        </article>
       </section>
 
       <section>
