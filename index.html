@@ -553,14 +553,14 @@
       <div class="clan-title">
         <div class="clan-badge">U</div>
         <div>
-          <h1><span id="clanName">United</span> <span class="level-chip" id="headerLevelChip">Lvl —</span></h1>
+          <h1><span id="clanName">United</span> <span class="level-chip" id="headerLevelChip">Clan Lvl —</span></h1>
           <div class="tag" id="clanTag">#2U0PYRUU2</div>
         </div>
       </div>
       <div class="stat-row">
         <div class="stat-pill"><div class="v" id="statMembers">—</div><div class="l">Members</div></div>
         <div class="stat-pill"><div class="v" id="statPoints">—</div><div class="l">Points</div></div>
-        <div class="stat-pill gold"><div class="v" id="statCapital">—</div><div class="l">Capital</div></div>
+        <div class="stat-pill gold"><div class="v" id="statCapital">—</div><div class="l">Capital Peak</div></div>
         <div class="stat-pill"><div class="v" id="statWarRecord">—</div><div class="l">War W-L</div></div>
       </div>
     </header>
@@ -587,7 +587,7 @@
       <section>
         <article class="wiki-article">
           <h1 class="wiki-title" id="wikiArticleTitle">United</h1>
-          <p class="wiki-hatnote">From United Clan Almanac · Live statistics synced automatically via Cloudflare Workers + D1</p>
+          <p class="wiki-hatnote">Live clan profile · Automatically updated every 15 minutes</p>
 
           <aside class="wiki-infobox" aria-label="Clan summary infobox">
             <div class="wiki-infobox-title">
@@ -1265,10 +1265,10 @@
         if (clan) {
           document.getElementById("clanName").textContent = clan.name || "United";
           document.getElementById("clanTag").textContent = clan.tag || CLAN_TAG;
-          document.getElementById("headerLevelChip").textContent = `Lvl ${clan.clan_level ?? "—"}`;
+          document.getElementById("headerLevelChip").textContent = `Clan Lvl ${clan.clan_level ?? "—"}`;
           document.getElementById("statMembers").textContent = clan.members ?? active.length;
           document.getElementById("statPoints").textContent = num(clan.clan_points);
-          document.getElementById("statCapital").textContent = clan.capital_level ? `Lvl ${clan.capital_level}` : "—";
+          document.getElementById("statCapital").textContent = clan.capital_level ?? "—";
           document.getElementById("statWarRecord").textContent = `${clan.war_wins ?? 0}-${clan.war_losses ?? 0}`;
         }
         document.getElementById("membersTabCount").textContent = String(active.length);
